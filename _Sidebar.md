@@ -7,22 +7,21 @@
 
 **Architecture & Design**
 * [🏗️ System Architecture](System-Architecture)
-* [📊 Sequence Diagrams](Sequence-Diagrams)
 * [⚙️ Configuration Options](Configuration-Options)
 
 **Core Modules Documentation**
-* [💻 CLI Controller (`cli.py`)](Module-CLI)
-* [🌐 Network Scanner (`core.py`)](Module-Network-Scanner)
-* [🔍 Vulnerability Analyzer (`vuln_analyzer.py`)](Module-Vuln-Analyzer)
-* [📑 Report Generator (`output.py`)](Module-Output)
+* [💻 CLI Controller (`cli.py`)](CLI-Controller)
+* [🔧 Orchestrator (`main.py`)](Orchestrator-Main)
+* [🌐 Network Scanner (`scanner.py`)](Network-Scanner)
+* [🔎 Host Discovery (`discovery.py`)](Host-Discovery)
+* [🔍 Vulnerability Analyzer (`vuln_analyzer.py`)](Vulnerability-Analyzer)
+* [📑 Report Generator (`output.py`)](Report-Generator)
 
 **Technical Reference**
 * [📚 Dependencies (`requirements.txt`)](Dependencies)
 * [🛡️ Understanding CVSS Scores](Understanding-CVSS)
 * [⏱️ NIST API & Rate Limiting](NIST-API-Rate-Limiting)
-* [🎯 Target Analysis: Metasploitable 2](Metasploitable-Analysis)
 
 **Development & Maintenance**
-* [🛠️ Troubleshooting & FAQ](Troubleshooting)
 * [🧪 Running Tests](Running-Tests)
-* [🤝 Contributing](Contributing)
+* [🛠️ Troubleshooting & FAQ](Troubleshooting)

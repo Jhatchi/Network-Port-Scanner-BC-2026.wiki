@@ -22,8 +22,8 @@ sequenceDiagram
     CLI->>User: Asks questions (Target, Profile, Speed...)
     User-->>CLI: Enters choices
     CLI->>Main: run_scan(compiled arguments)
-    
-    Main->>Scan: resoudre_cible(target)
+
+    Main->>Scan: resolve_target(target)
     Scan-->>Main: Returns resolved IP
 
     opt If network discovery is enabled (--discover)
@@ -44,11 +44,11 @@ sequenceDiagram
 
         loop For each scanned port
             Main->>Scan: get_service_name(port)
-            
+
             opt If port is "open"
                 Main->>Scan: grab_banner() / detect_service_version()
                 Scan-->>Main: Returns banner and version
-                
+
                 opt If vulnerability search is enabled
                     Main->>Vuln: analyze_vulnerabilities(banner/version)
                     Vuln->>NVD: HTTP Request (CVE Search)
@@ -72,59 +72,100 @@ sequenceDiagram
     CLI-->>User: Displays "Results saved"
 ```
 
-2. Step-by-Step Legend
-This section breaks down the diagram's exact numbering (Steps 1 to 21) into four distinct operational phases, explaining exactly what happens under the hood.
+## 2. Step-by-Step Legend
 
-🟢 Phase 1: Initialization & Configuration (Steps 1 to 3)
-This is where cli.py acts as the orchestrator, gathering user requirements.
+This section breaks down the diagram's exact numbering into four distinct operational phases, explaining exactly what happens under the hood.
 
-Step 1: The user executes the program via the terminal.
+### 🟢 Phase 1: Initialization & Configuration (Steps 1 to 3)
 
-Step 2: The CLI prompts the user to define the rules of engagement (Target IP, Scan profile/speed, Vulnerability detection toggle, Output format).
+This is where `cli.py` acts as the orchestrator, gathering user requirements.
 
-Step 3: The user submits and validates their choices. The CLI locks in the configuration.
+**Step 1:** The user executes the program via the terminal.
 
-🔵 Phase 2: The Network Scan (Steps 4 to 8)
+**Step 2:** The CLI prompts the user to define the rules of engagement (Target IP, Scan profile/speed, Vulnerability detection toggle, Output format).
+
+**Step 3:** The user submits and validates their choices. The CLI locks in the configuration.
+
+### 🔵 Phase 2: The Network Scan (Steps 4 to 8)
+
 The application physically interacts with the target machine. Steps 5 through 8 loop for every port defined in the user's chosen profile.
 
-Step 4: The CLI triggers the scanning engine (core.py) with the user's parameters.
+**Step 4:** The CLI triggers the scanning engine (`scanner.py`) with the user's parameters.
 
-Step 5: The script sends a stealthy TCP SYN packet using Scapy to check if the port is open.
+**Step 5:** The script sends a TCP SYN packet (stealth mode) or a full TCP connection (connect mode) to check if the port is open.
 
-Step 6 (Optional): If the port is open AND the user enabled banner grabbing, the script opens a full socket connection to capture the server's welcome message.
+**Step 6 (Optional):** If the port is open AND the user enabled banner grabbing, the script opens a full socket connection to capture the server's welcome message.
 
-Step 7: If the port is open, core.py returns a success dictionary back to the CLI containing the port number, state, and captured banner.
+**Step 7:** If the port is open, `scanner.py` returns a success dictionary back to `main.py` containing the port number, state, and captured banner.
 
-Step 8: If the port is closed or filtered, it simply returns the closed state without a banner.
+**Step 8:** If the port is closed or filtered, it simply returns the closed state without a banner.
 
-🟠 Phase 3: Vulnerability Analysis (Steps 9 to 15)
+### 🟠 Phase 3: Vulnerability Analysis (Steps 9 to 15)
+
 The core of the NIST integration. This loop only triggers if the user requested vulnerability scanning and a valid banner was captured.
 
-Step 9: The CLI sends the raw banner text to the vuln_analyzer.py module.
+**Step 9:** `main.py` sends the raw banner text to the `vuln_analyzer.py` module.
 
-Step 10: The analyzer cleans the string using Regular Expressions (Regex) to isolate the software name and version.
+**Step 10:** The analyzer cleans the string using Regular Expressions (Regex) to isolate the software name and version.
 
-Step 11: If parsing succeeds, the script forces a 1.5-second delay (to avoid IP bans), then sends an HTTP GET request to the US Government's database (NIST NVD).
+**Step 11:** If parsing succeeds, the script forces a 1.5-second delay (to avoid IP bans), then sends an HTTP GET request to the US Government's database (NIST NVD).
 
-Step 12: The NIST API replies with a large JSON payload containing the history of all known flaws for that software.
+**Step 12:** The NIST API replies with a large JSON payload containing the history of all known flaws for that software.
 
-Step 13: The analyzer filters the JSON data, extracting the CVSS severity scores and discarding anything below a 7.0/10 (High/Critical only).
+**Step 13:** The analyzer filters the JSON data, extracting the CVSS severity scores and discarding anything below a 7.0/10 (High/Critical only).
 
-Step 14: A clean, sorted list of critical vulnerabilities (CVEs) is returned to the CLI.
+**Step 14:** A clean, sorted list of critical vulnerabilities (CVEs) is returned to `main.py`.
 
-Step 15: If the banner parsing failed (e.g., Telnet service returning no version), the analyzer returns an empty list to the CLI to save time and API calls.
+**Step 15:** If the banner parsing failed (e.g., Telnet service returning no version), the analyzer returns an empty list to save time and API calls.
 
-🟣 Phase 4: Report Generation (Steps 16 to 21)
+### 🟣 Phase 4: Report Generation (Steps 16 to 21)
+
 The scan is complete; the data must now be presented clearly to the user.
 
-Step 16: The CLI sends all gathered data (ports, states, banners, CVEs) to the output.py module.
+**Step 16:** `main.py` sends all gathered data (ports, states, banners, CVEs) to the `output.py` module.
 
-Step 17 (HTML Route): If HTML was selected, the data is injected into a pre-designed HTML/CSS template.
+**Step 17 (HTML Route):** If HTML was selected, the data is injected into a pre-designed HTML/CSS template with color-coded rows and CVE tooltip badges.
 
-Step 18: A physical scan_results.html file is created and saved to the hard drive, then control is returned to the CLI.
+**Step 18:** A physical `scan_results.html` file is created and saved to the hard drive, then control is returned to `main.py`.
 
-Step 19 (Terminal Route): If Terminal was selected, the data is formatted using ANSI color tags (green for open, red for vulnerable).
+**Step 19 (Terminal Route):** The scan summary statistics are displayed in the terminal via `print_summary()`.
 
-Step 20: The formatted text is printed directly into the console.
+**Step 20:** The formatted text is printed directly into the console.
 
-Step 21: The CLI announces the end of the program and returns terminal access to the user.
+**Step 21:** `main.py` announces the end of the program and returns terminal access to the user.
+
+---
+
+## 3. Module Dependency Map
+
+```
+cli.py ──────────> main.py ──────────> scanner.py
+                     │                     │
+                     │                     ├── scan_port_connect()
+                     │                     ├── scan_port_syn()
+                     │                     ├── scan_range_threaded()
+                     │                     ├── get_service_name()
+                     │                     ├── grab_banner()
+                     │                     ├── detect_service_version()
+                     │                     ├── detect_os()
+                     │                     ├── detect_firewall()
+                     │                     └── resolve_target()
+                     │
+                     ├──────────> discovery.py
+                     │                 ├── discover_hosts()
+                     │                 ├── _arp_sweep()
+                     │                 └── _icmp_sweep()
+                     │
+                     ├──────────> vuln_analyzer.py
+                     │                 ├── parse_banner()
+                     │                 └── analyze_vulnerabilities()
+                     │
+                     └──────────> output.py
+                                      ├── write_output()
+                                      ├── print_summary()
+                                      ├── _write_txt()
+                                      ├── _write_json()
+                                      ├── _write_csv()
+                                      ├── _write_html()
+                                      └── _write_xml()
+```
