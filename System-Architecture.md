@@ -9,74 +9,67 @@ The following diagram shows the data flow and the conditional branches (based on
 ```mermaid
 sequenceDiagram
     autonumber
-    actor User
-    participant CLI as cli.py (Interface)
-    participant Core as core.py (Scan Engine)
-    participant Vuln as vuln_analyzer.py (Analyzer)
-    participant API as NIST NVD (External API)
-    participant Out as output.py (Report Generator)
+    actor User as Utilisateur
+    participant CLI as cli.py
+    participant Main as main.py
+    participant Disc as discovery.py
+    participant Scan as scanner.py
+    participant Vuln as vuln_analyzer.py
+    participant NVD as API NVD (NIST)
+    participant Out as output.py
 
-    User->>CLI: Runs `python cli.py`
-    activate CLI
-    CLI-->>User: Prompts for Options (Target, Speed, Banners, Vulns, Format)
-    User->>CLI: Validates choices
+    User->>CLI: Exécute `python cli.py`
+    CLI->>User: Pose les questions (Cible, Profil, Vitesse...)
+    User-->>CLI: Saisit ses choix
+    CLI->>Main: run_scan(arguments compilés)
     
-    %% --- NETWORK SCAN PHASE ---
-    CLI->>Core: start_scan(ip, ports, speed)
-    activate Core
-    
-    loop For each scanned port
-        Core->>Core: SYN Scan (Scapy)
-        alt Port Open
-            opt If "Banners/Services" option = YES
-                Core->>Core: Banner Grabbing (Socket)
-            end
-            Core-->>CLI: Returns {port: 21, state: open, banner: "vsftpd 2.3.4"}
-        else Port Closed/Filtered
-            Core-->>CLI: Returns {port: x, state: closed}
-        end
+    Main->>Scan: resoudre_cible(target)
+    Scan-->>Main: Retourne l'IP résolue
+
+    opt Si la découverte réseau est activée (--discover)
+        Main->>Disc: discover_hosts(target, timeout)
+        Note over Disc: ARP Sweep ou ICMP Ping
+        Disc-->>Main: Retourne la liste des hôtes actifs
     end
-    deactivate Core
 
-    %% --- VULNERABILITY ANALYSIS PHASE ---
-    opt If "Search vulnerabilities" option = YES
-        loop For each open port with a banner
-            CLI->>Vuln: analyze_vulnerabilities(banner)
-            activate Vuln
+    loop Pour chaque hôte actif
+        Main->>Scan: scan_range_threaded(target, ports, scan_fn...)
+        Note over Scan: Scan TCP Connect ou SYN Scan
+        Scan-->>Main: Dictionnaire brut (port: statut)
+
+        opt Si détection de l'OS activée
+            Main->>Scan: detect_os(target)
+            Scan-->>Main: OS deviné (ex: Linux/Unix)
+        end
+
+        loop Pour chaque port scanné
+            Main->>Scan: get_service_name(port)
             
-            Vuln->>Vuln: parse_banner() : Clean & Extract
-            
-            alt Parsing successful (Software + Version found)
-                Note over Vuln, API: 1.5s Pause (NIST anti-ban protection / Rate Limiting)
-                Vuln->>API: GET /rest/json/cves/2.0?keywordSearch=...
-                activate API
-                API-->>Vuln: JSON Response (Raw CVE data)
-                deactivate API
+            opt Si port "open"
+                Main->>Scan: grab_banner() / detect_service_version()
+                Scan-->>Main: Retourne la bannière et la version
                 
-                Vuln->>Vuln: Filter by severity (CVSS >= 7.0)
-                Vuln-->>CLI: Returns List of critical vulnerabilities
-            else Parsing failed (e.g., Telnet without version)
-                Vuln-->>CLI: Returns empty list []
+                opt Si recherche de vulnérabilités activée
+                    Main->>Vuln: analyze_vulnerabilities(banner/version)
+                    Vuln->>NVD: Requête HTTP (Recherche CVE)
+                    NVD-->>Vuln: Réponse JSON (Vulnerabilités)
+                    Vuln-->>Main: Liste des failles critiques (CVSS >= 7.0)
+                end
             end
-            deactivate Vuln
+
+            opt Si port "filtered" et détection pare-feu activée
+                Main->>Scan: detect_firewall(target, port)
+                Scan-->>Main: Type de filtrage (silent / active)
+            end
         end
     end
 
-    %% --- REPORT GENERATION PHASE ---
-    CLI->>Out: generate_report(complete_data, format)
-    activate Out
-    
-    alt If format chosen = HTML
-        Out->>Out: Inject into HTML/CSS template
-        Out-->>CLI: Saves 'scan_results.html' file
-    else If format chosen = Terminal
-        Out->>Out: Text formatting with ANSI color codes
-        Out-->>CLI: Direct console output
-    end
-    deactivate Out
-
-    CLI-->>User: Scan completed successfully!
-    deactivate CLI
+    Main->>Out: print_summary(all_results, elapsed_time)
+    Main->>Out: write_output(all_results, format_choisi)
+    Note over Out: Création du fichier (HTML, JSON, CSV, TXT, XML)
+    Out-->>Main: Fichier sauvegardé
+    Main-->>CLI: Retourne le code de succès (0)
+    CLI-->>User: Affiche "Résultats sauvegardés"
 ```
 
 2. Step-by-Step Legend
