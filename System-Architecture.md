@@ -9,67 +9,67 @@ The following diagram shows the data flow and the conditional branches (based on
 ```mermaid
 sequenceDiagram
     autonumber
-    actor User as Utilisateur
+    actor User as User
     participant CLI as cli.py
     participant Main as main.py
     participant Disc as discovery.py
     participant Scan as scanner.py
     participant Vuln as vuln_analyzer.py
-    participant NVD as API NVD (NIST)
+    participant NVD as NVD API (NIST)
     participant Out as output.py
 
-    User->>CLI: Exécute `python cli.py`
-    CLI->>User: Pose les questions (Cible, Profil, Vitesse...)
-    User-->>CLI: Saisit ses choix
-    CLI->>Main: run_scan(arguments compilés)
+    User->>CLI: Executes `python cli.py`
+    CLI->>User: Asks questions (Target, Profile, Speed...)
+    User-->>CLI: Enters choices
+    CLI->>Main: run_scan(compiled arguments)
     
     Main->>Scan: resoudre_cible(target)
-    Scan-->>Main: Retourne l'IP résolue
+    Scan-->>Main: Returns resolved IP
 
-    opt Si la découverte réseau est activée (--discover)
+    opt If network discovery is enabled (--discover)
         Main->>Disc: discover_hosts(target, timeout)
-        Note over Disc: ARP Sweep ou ICMP Ping
-        Disc-->>Main: Retourne la liste des hôtes actifs
+        Note over Disc: ARP Sweep or ICMP Ping
+        Disc-->>Main: Returns list of active hosts
     end
 
-    loop Pour chaque hôte actif
+    loop For each active host
         Main->>Scan: scan_range_threaded(target, ports, scan_fn...)
-        Note over Scan: Scan TCP Connect ou SYN Scan
-        Scan-->>Main: Dictionnaire brut (port: statut)
+        Note over Scan: TCP Connect or SYN Scan
+        Scan-->>Main: Raw dictionary (port: status)
 
-        opt Si détection de l'OS activée
+        opt If OS detection is enabled
             Main->>Scan: detect_os(target)
-            Scan-->>Main: OS deviné (ex: Linux/Unix)
+            Scan-->>Main: Guessed OS (e.g., Linux/Unix)
         end
 
-        loop Pour chaque port scanné
+        loop For each scanned port
             Main->>Scan: get_service_name(port)
             
-            opt Si port "open"
+            opt If port is "open"
                 Main->>Scan: grab_banner() / detect_service_version()
-                Scan-->>Main: Retourne la bannière et la version
+                Scan-->>Main: Returns banner and version
                 
-                opt Si recherche de vulnérabilités activée
+                opt If vulnerability search is enabled
                     Main->>Vuln: analyze_vulnerabilities(banner/version)
-                    Vuln->>NVD: Requête HTTP (Recherche CVE)
-                    NVD-->>Vuln: Réponse JSON (Vulnerabilités)
-                    Vuln-->>Main: Liste des failles critiques (CVSS >= 7.0)
+                    Vuln->>NVD: HTTP Request (CVE Search)
+                    NVD-->>Vuln: JSON Response (Vulnerabilities)
+                    Vuln-->>Main: List of critical flaws (CVSS >= 7.0)
                 end
             end
 
-            opt Si port "filtered" et détection pare-feu activée
+            opt If port is "filtered" and firewall detection is enabled
                 Main->>Scan: detect_firewall(target, port)
-                Scan-->>Main: Type de filtrage (silent / active)
+                Scan-->>Main: Filtering type (silent / active)
             end
         end
     end
 
     Main->>Out: print_summary(all_results, elapsed_time)
-    Main->>Out: write_output(all_results, format_choisi)
-    Note over Out: Création du fichier (HTML, JSON, CSV, TXT, XML)
-    Out-->>Main: Fichier sauvegardé
-    Main-->>CLI: Retourne le code de succès (0)
-    CLI-->>User: Affiche "Résultats sauvegardés"
+    Main->>Out: write_output(all_results, chosen_format)
+    Note over Out: File creation (HTML, JSON, CSV, TXT, XML)
+    Out-->>Main: File saved
+    Main-->>CLI: Returns success code (0)
+    CLI-->>User: Displays "Results saved"
 ```
 
 2. Step-by-Step Legend
