@@ -57,7 +57,7 @@ sudo $(pwd)/.venv/bin/python main.py --target 192.168.1.1 --ports 1-1024 \
 ### `--delay`
 
 - Adds a **fixed pause** (in seconds) after each port probe.
-- Works **per thread** — each thread waits independently.
+- Works **per thread**: each thread waits independently.
 - Best for: simple speed reduction without strict rate control.
 
 ```bash
@@ -67,7 +67,7 @@ python main.py --target 10.0.0.1 --ports 1-1024 --threads 200 --delay 0.1
 ### `--max-rate`
 
 - Enforces a **global packets-per-second** limit using a shared semaphore.
-- **Serializes all sends** — regardless of `--threads`, only one packet is sent per interval.
+- **Serializes all sends**: regardless of `--threads`, only one packet is sent per interval.
 - Best for: strict rate control to avoid IDS/firewall detection.
 
 ```bash

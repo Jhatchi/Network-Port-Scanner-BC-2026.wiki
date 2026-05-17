@@ -1,4 +1,4 @@
-# 💻 CLI Controller — `cli.py`
+# 💻 CLI Controller: `cli.py`
 
 > **Interactive step-by-step wizard designed for non-expert users who want to run port scans without memorizing command-line flags.**
 
@@ -6,7 +6,7 @@
 
 ## 🎯 Overview
 
-The `cli.py` module provides a guided terminal interface that walks users through every scan parameter — target, ports, speed, options, and report format — then delegates execution to `main.py`. It auto-detects root privileges, enforces SYN mode constraints, and handles Windows Unicode compatibility.
+The `cli.py` module provides a guided terminal interface that walks users through every scan parameter: target, ports, speed, options, and report format: then delegates execution to `main.py`. It auto-detects root privileges, enforces SYN mode constraints, and handles Windows Unicode compatibility.
 
 **Launch:**
 
@@ -32,7 +32,7 @@ The `getattr` fallback ensures Windows compatibility where `os.geteuid` does not
 ```
 ╔══════════════════════════════════════════════╗
 ║           Network Port Scanner               ║
-║  Root detected — SYN and connect available   ║
+║  Root detected: SYN and connect available   ║
 ╚══════════════════════════════════════════════╝
 ```
 
@@ -53,8 +53,8 @@ When running as root, users choose between two scan modes:
 
 | Option | Mode | Description |
 |:------:|------|-------------|
-| **1** | **SYN scan** (recommended) | Stealthy half-open scan — no full TCP connection established |
-| **2** | **TCP connect** | Full connection — enables all enrichment options (banner, CVE, etc.) |
+| **1** | **SYN scan** (recommended) | Stealthy half-open scan: no full TCP connection established |
+| **2** | **TCP connect** | Full connection: enables all enrichment options (banner, CVE, etc.) |
 
 Non-root users skip this step entirely; TCP connect is used automatically.
 
@@ -66,9 +66,9 @@ Users select a port scope from four predefined profiles:
 
 | Profile | Ports | Count | Use Case |
 |---------|-------|:-----:|----------|
-| **Quick scan** | 21,22,23,25,53,80,111,139,443,445,512–514,1099,1524,2049,2121,3306,3389,5432,5900,6000,6667,8009,8080,8180 | 26 | Common services |
-| **Standard scan** | 1–1024 | 1024 | All IANA reserved ports |
-| **Full scan** | 1–65535 | 65535 | Exhaustive analysis (slow) |
+| **Quick scan** | 21,22,23,25,53,80,111,139,443,445,512-514,1099,1524,2049,2121,3306,3389,5432,5900,6000,6667,8009,8080,8180 | 26 | Common services |
+| **Standard scan** | 1-1024 | 1024 | All IANA reserved ports |
+| **Full scan** | 1-65535 | 65535 | Exhaustive analysis (slow) |
 | **Custom** | User-defined | Variable | Specific ports (e.g., `22,80-85,8080`) |
 
 ---
@@ -108,12 +108,12 @@ In TCP connect mode, all enrichment options are available:
 In SYN mode, **four options are automatically disabled** to preserve stealth:
 
 ```
-SYN mode active — options incompatible with stealth disabled:
+SYN mode active: options incompatible with stealth disabled:
 
-[x] Network discovery  — ARP sweep / ICMP ping generate detectable noise
-[x] Banner grabbing    — opens a full TCP connection (SYN+ACK+ACK)
-[x] Version detection  — same reason as banner grabbing
-[x] Firewall detection — sends additional SYN probes on each filtered port
+[x] Network discovery : ARP sweep / ICMP ping generate detectable noise
+[x] Banner grabbing   : opens a full TCP connection (SYN+ACK+ACK)
+[x] Version detection : same reason as banner grabbing
+[x] Firewall detection: sends additional SYN probes on each filtered port
 ```
 
 Only **OS detection** remains available in SYN mode (it uses a single SYN probe with TTL analysis).

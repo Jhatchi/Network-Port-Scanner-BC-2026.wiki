@@ -1,4 +1,4 @@
-# 🔎 Host Discovery — `discovery.py`
+# 🔎 Host Discovery: `discovery.py`
 
 > **Network reconnaissance module** for identifying active hosts on a local or remote network before port scanning begins.
 
@@ -28,7 +28,7 @@ Main entry point for host discovery. Automatically selects the best strategy bas
 | `network` | `str` | CIDR notation network (e.g., `"192.168.1.0/24"`) |
 | `timeout` | `float` | Timeout for each probe in seconds |
 
-**Returns:** `list[str]` — a list of IP addresses that responded (active hosts).
+**Returns:** `list[str]`: a list of IP addresses that responded (active hosts).
 
 **Strategy selection logic:**
 
@@ -60,7 +60,7 @@ Performs an **ARP broadcast** on the local network segment using scapy.
 | **Packet** | ARP "who-has" broadcast |
 | **Scope** | Local LAN only |
 | **Requirements** | scapy + root/sudo |
-| **Reliability** | High — ARP cannot be blocked without breaking networking |
+| **Reliability** | High: ARP cannot be blocked without breaking networking |
 
 **How it works:**
 

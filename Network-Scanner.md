@@ -1,4 +1,4 @@
-# 🌐 Network Scanner — `scanner.py`
+# 🌐 Network Scanner: `scanner.py`
 
 > **Core scanning engine** for TCP port scanning, service detection, OS fingerprinting, and firewall analysis.
 
@@ -33,7 +33,7 @@ Performs a **full TCP three-way handshake** (connect scan). This is the default 
 | Result | Meaning |
 |--------|---------|
 | `"open"` | TCP handshake completed successfully |
-| `"closed"` | Connection refused — RST received |
+| `"closed"` | Connection refused: RST received |
 | `"filtered"` | Timeout expired or host unreachable |
 
 > **Windows compatibility:** The function handles `WSAECONNREFUSED` error codes via the internal `_ECONNREFUSED_CODES` set, ensuring correct `"closed"` detection on Windows systems.
@@ -47,7 +47,7 @@ result = scan_port_connect("192.168.1.1", 80, timeout=1.0)
 
 ### `scan_port_syn(ip, port, timeout)`
 
-Performs a **SYN (stealth) scan** using raw packets. The connection is never fully established — a RST packet is sent immediately after receiving a SYN-ACK, closing the half-open connection.
+Performs a **SYN (stealth) scan** using raw packets. The connection is never fully established: a RST packet is sent immediately after receiving a SYN-ACK, closing the half-open connection.
 
 | Parameter | Type | Description |
 |-----------|------|-------------|
@@ -76,17 +76,17 @@ Scans a range of ports concurrently using **`ThreadPoolExecutor`** with optional
 
 | Parameter | Type | Default | Description |
 |-----------|------|---------|-------------|
-| `ip` | `str` | — | Target IP address |
-| `ports` | `list[int]` | — | List of ports to scan |
-| `scan_fn` | `callable` | — | Scan function (`scan_port_connect` or `scan_port_syn`) |
-| `timeout` | `float` | — | Per-port timeout |
+| `ip` | `str` |: | Target IP address |
+| `ports` | `list[int]` |: | List of ports to scan |
+| `scan_fn` | `callable` |: | Scan function (`scan_port_connect` or `scan_port_syn`) |
+| `timeout` | `float` |: | Per-port timeout |
 | `delay` | `float` | `0` | Delay between port scans (seconds) |
 | `max_workers` | `int` | `200` | Maximum concurrent threads |
 | `randomize` | `bool` | `False` | Shuffle port order before scanning |
 | `max_rate` | `float` | `None` | Maximum packets per second |
 | `jitter` | `float` | `0` | Random delay variance (seconds) |
 
-**Returns:** `dict[int, str]` — mapping of port numbers to their status.
+**Returns:** `dict[int, str]`: mapping of port numbers to their status.
 
 **Rate limiting** is implemented via a **shared `Lock`**, ensuring the `max_rate` limit is respected across all threads.
 
@@ -127,8 +127,8 @@ Attempts to retrieve a service banner from an open port using a **two-phase stra
 
 | Phase | Action | Rationale |
 |-------|--------|-----------|
-| **1 — Passive recv** | Wait for `min(0.5, timeout)` seconds | Many services (SSH, FTP, SMTP) send banners spontaneously |
-| **2 — Active probe** | Send `\r\n` and wait for response | Triggers response from services that wait for client input |
+| **1: Passive recv** | Wait for `min(0.5, timeout)` seconds | Many services (SSH, FTP, SMTP) send banners spontaneously |
+| **2: Active probe** | Send `\r\n` and wait for response | Triggers response from services that wait for client input |
 
 ```python
 banner = grab_banner("192.168.1.1", 22, timeout=2.0)
@@ -149,7 +149,7 @@ Extracts the **version string** from a running service using protocol-specific p
 | **SMTP** | `EHLO` command |
 | **FTP** | Banner parsing |
 | **SSH** | Banner parsing |
-| **MySQL** | Greeting packet — version extracted at **byte 5**, null-terminated |
+| **MySQL** | Greeting packet: version extracted at **byte 5**, null-terminated |
 | **DNS** | `version.bind` TXT query with **CHAOS** class |
 | **VNC** | `RFB` protocol version string |
 | **Redis** | `INFO` command |

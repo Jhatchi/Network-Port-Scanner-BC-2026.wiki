@@ -47,7 +47,7 @@ Install all optional packages at once:
 pip install -r requirements.txt
 ```
 
-### **scapy** — Raw Packet Crafting
+### **scapy**: Raw Packet Crafting
 
 | Feature | With scapy | Without scapy |
 |---------|-----------|---------------|
@@ -66,7 +66,7 @@ pip install scapy
 
 ---
 
-### **tqdm** — Progress Bar
+### **tqdm**: Progress Bar
 
 | Feature | With tqdm | Without tqdm |
 |---------|----------|--------------|
@@ -78,7 +78,7 @@ pip install tqdm
 
 ---
 
-### **requests** — HTTP Client for CVE Lookup
+### **requests**: HTTP Client for CVE Lookup
 
 | Feature | With requests | Without requests |
 |---------|--------------|-----------------|
@@ -90,7 +90,7 @@ pip install requests
 
 ---
 
-### **pytest** — Test Framework
+### **pytest**: Test Framework
 
 | Feature | With pytest | Without pytest |
 |---------|-----------|----------------|

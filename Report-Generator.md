@@ -1,4 +1,4 @@
-# 📑 Report Generator — `output.py`
+# 📑 Report Generator: `output.py`
 
 > **Module responsible for exporting scan results to multiple file formats and printing console statistics.**
 
@@ -113,7 +113,7 @@ Produces a **dark-themed**, self-contained HTML report with embedded CSS:
 - **Meta header** displaying target, OS, scan type, and timestamp
 - **Statistics bar** with color-coded counters (green/red/gray)
 - **Colored table rows** with semi-transparent status tint
-- **CVE badges** — red badges with CVSS score and **CSS hover tooltips** showing the full description
+- **CVE badges**: red badges with CVSS score and **CSS hover tooltips** showing the full description
 
 **CSS Tooltip Features:**
 - Instant display on hover (no delay)

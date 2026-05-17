@@ -87,7 +87,7 @@ To minimize API calls, the scanner caches results during each scan session:
 |--------|-------|
 | **Cache key** | `"software:version"` (e.g., `"openssh:4.7"`) |
 | **Cache scope** | Per-process, in-memory |
-| **Persistence** | Not saved to disk — cleared when the scan ends |
+| **Persistence** | Not saved to disk: cleared when the scan ends |
 
 ### Cache Flow
 
@@ -137,4 +137,4 @@ For higher rate limits, you can register for a free NVD API key:
 | **Cache** | In-memory, per-session |
 | **CVSS filter** | >= 7.0 |
 | **Max results** | ~3 per service |
-| **Error handling** | Graceful — log + empty list |
+| **Error handling** | Graceful: log + empty list |

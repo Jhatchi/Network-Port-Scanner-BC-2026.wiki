@@ -6,14 +6,14 @@ Welcome to the official documentation for the **Network Port Scanner**, a compre
 
 ## 🎯 Project Overview
 
-The Network Port Scanner is a full-featured TCP port scanning suite written in Python. It combines a powerful scanning engine with an intuitive interactive CLI, automated vulnerability analysis, and multi-format reporting — all in a cross-platform package that runs on **Linux**, **macOS**, and **Windows**.
+The Network Port Scanner is a full-featured TCP port scanning suite written in Python. It combines a powerful scanning engine with an intuitive interactive CLI, automated vulnerability analysis, and multi-format reporting: all in a cross-platform package that runs on **Linux**, **macOS**, and **Windows**.
 
 The tool supports two scanning modes: a standard **TCP connect scan** that works without special privileges, and a raw-packet **SYN scan** (half-open scan) that requires `scapy` and root/administrator privileges for stealthier reconnaissance.
 
 ### ✨ Key Features
 
 * **Dual Scan Modes:** TCP connect scan (default, no privileges required) and SYN scan (raw packets via scapy, requires sudo/admin). The scan mode is automatically selected based on available privileges, or can be explicitly chosen in the interactive CLI.
-* **Smart Scan Profiles:** Includes a 26-port quick scan profile targeting the most commonly exploited services (21, 22, 23, 25, 53, 80, 111, 139, 443, 445, 512–514, 1099, 1524, 2049, 2121, 3306, 3389, 5432, 5900, 6000, 6667, 8009, 8080, 8180), plus standard (1–1024), full (1–65535), and custom port selections.
+* **Smart Scan Profiles:** Includes a 26-port quick scan profile targeting the most commonly exploited services (21, 22, 23, 25, 53, 80, 111, 139, 443, 445, 512-514, 1099, 1524, 2049, 2121, 3306, 3389, 5432, 5900, 6000, 6667, 8009, 8080, 8180), plus standard (1-1024), full (1-65535), and custom port selections.
 * **Host Discovery:** ARP-based discovery (via scapy) and ICMP ping sweep for mapping live hosts on a network, with cross-platform ping adaptation (Linux, macOS, Windows).
 * **Banner Grabbing & Service Version Detection:** Passive banner reception for services that announce themselves (SSH, FTP, SMTP), followed by protocol-specific probes for HTTP, SMTP, MySQL, DNS, VNC, Redis, IRC, PostgreSQL, and more.
 * **OS Detection:** TTL-based fingerprinting of remote operating systems, classifying targets as Linux/Unix, Windows, or Network device.
@@ -31,7 +31,7 @@ The tool supports two scanning modes: a standard **TCP connect scan** that works
 ## 🚀 Where should I start?
 
 1. **[Quick Start Guide](Quick-Start-Guide):** Get the scanner installed and run your first scan in under five minutes. Covers virtual environment setup, dependency installation, and basic usage for both the interactive CLI and the command-line interface.
-2. **[System Architecture](System-Architecture):** Understand how the six core modules (`cli.py`, `main.py`, `scanner.py`, `output.py`, `discovery.py`, `vuln_analyzer.py`) interact to form a complete scanning pipeline — from target validation through scanning, analysis, and report generation.
+2. **[System Architecture](System-Architecture):** Understand how the six core modules (`cli.py`, `main.py`, `scanner.py`, `output.py`, `discovery.py`, `vuln_analyzer.py`) interact to form a complete scanning pipeline: from target validation through scanning, analysis, and report generation.
 3. **[Features and Capabilities](Features-and-Capabilities):** A detailed breakdown of every feature, scan mode, detection technique, and export format available in the tool.
 4. **[Configuration Options](Configuration-Options):** Learn about all available flags, profiles, speed presets, and stealth parameters to tailor scans to your exact requirements.
 
@@ -41,7 +41,7 @@ The tool supports two scanning modes: a standard **TCP connect scan** that works
 
 **Educational Purposes Only.** This tool was developed as a cybersecurity learning project at [BeCode](https://becode.org/) and is intended strictly for educational use, authorized security assessments, and controlled lab environments.
 
-**Unauthorized port scanning is illegal.** Under the **Belgian law of November 28, 2000** on computer crime (*Loi relative à la criminalité informatique*), unauthorized access to or interference with computer systems — including unauthorized network scanning — constitutes a criminal offense punishable by imprisonment and fines. Articles 550bis and 550ter of the Belgian Penal Code specifically address unauthorized access to computer systems and data interference.
+**Unauthorized port scanning is illegal.** Under the **Belgian law of November 28, 2000** on computer crime (*Loi relative à la criminalité informatique*), unauthorized access to or interference with computer systems: including unauthorized network scanning: constitutes a criminal offense punishable by imprisonment and fines. Articles 550bis and 550ter of the Belgian Penal Code specifically address unauthorized access to computer systems and data interference.
 
 Furthermore, the **NIS2 Directive** (Directive (EU) 2022/2555), transposed into Belgian law, establishes strengthened cybersecurity obligations for organizations across the European Union. Unauthorized scanning of systems covered by NIS2 may result in additional regulatory consequences.
 

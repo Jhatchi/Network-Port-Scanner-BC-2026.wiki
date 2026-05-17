@@ -1,4 +1,4 @@
-# 🔧 Orchestrator — `main.py`
+# 🔧 Orchestrator: `main.py`
 
 > **Full-featured command-line interface and scan orchestrator. Parses arguments, validates inputs, coordinates scanning, enrichment, and output.**
 
@@ -56,12 +56,12 @@ Four validation functions protect against malformed or malicious inputs:
 
 ### `validate_port(port)`
 
-Checks that a port integer falls within the valid range **1–65535**.
+Checks that a port integer falls within the valid range **1-65535**.
 
 ### `validate_output_file(path_str)`
 
-- **Extension check** — must be `.txt`, `.json`, `.csv`, `.html`, or `.xml`
-- **Traversal protection** — blocks relative paths that attempt to escape the current directory
+- **Extension check**: must be `.txt`, `.json`, `.csv`, `.html`, or `.xml`
+- **Traversal protection**: blocks relative paths that attempt to escape the current directory
 
 ### `parse_ports(port_str)`
 
@@ -116,15 +116,15 @@ The complete execution pipeline:
 | Condition | Message | Level |
 |-----------|---------|-------|
 | OS detected successfully | `"OS detected: Linux/Unix"` | `print` |
-| Scapy not installed | `"OS detection skipped — scapy is not installed."` | `WARNING` |
-| Not running as root | `"OS detection skipped — requires sudo."` | `WARNING` |
+| Scapy not installed | `"OS detection skipped: scapy is not installed."` | `WARNING` |
+| Not running as root | `"OS detection skipped: requires sudo."` | `WARNING` |
 | No response from target | `"OS detection: no response from target."` | `INFO` |
 
 ---
 
 ## 📊 Terminal Output
 
-The orchestrator produces **statistics-only terminal output** — there is no per-port display during or after the scan.
+The orchestrator produces **statistics-only terminal output**: there is no per-port display during or after the scan.
 
 - A **progress bar** (via `tqdm`, if installed) shows enrichment progress
 - The **scan summary** is printed via `print_summary()` from `output.py`

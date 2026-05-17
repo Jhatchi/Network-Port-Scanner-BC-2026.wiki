@@ -16,11 +16,11 @@ CVSS scores are maintained by the **National Institute of Standards and Technolo
 
 | CVSS Score | Severity | Color in Reports |
 |:----------:|----------|:----------------:|
-| **9.0 – 10.0** | 🔴 **Critical** | Red |
-| **7.0 – 8.9** | 🟠 **High** | Orange |
-| **4.0 – 6.9** | 🟡 **Medium** | Yellow |
-| **0.1 – 3.9** | 🟢 **Low** | Green |
-| **0.0** | ⚪ **None** | — |
+| **9.0 - 10.0** | 🔴 **Critical** | Red |
+| **7.0 - 8.9** | 🟠 **High** | Orange |
+| **4.0 - 6.9** | 🟡 **Medium** | Yellow |
+| **0.1 - 3.9** | 🟢 **Low** | Green |
+| **0.0** | ⚪ **None** |: |
 
 ---
 
@@ -28,8 +28,8 @@ CVSS scores are maintained by the **National Institute of Standards and Technolo
 
 The vulnerability analyzer (`vuln_analyzer.py`) applies a **CVSS threshold of 7.0** to filter results:
 
-- **CVSS >= 7.0** → Reported as **High** or **Critical** — these appear in scan reports
-- **CVSS < 7.0** → Discarded — too many low-severity results would overwhelm the report
+- **CVSS >= 7.0** → Reported as **High** or **Critical**: these appear in scan reports
+- **CVSS < 7.0** → Discarded: too many low-severity results would overwhelm the report
 
 This threshold ensures that scan reports focus on **actionable vulnerabilities** that represent real security risks.
 

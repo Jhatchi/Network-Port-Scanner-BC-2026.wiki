@@ -45,7 +45,7 @@ This is a **harmless scapy warning** caused by virtual machine network interface
 # macOS / Linux
 sudo $(pwd)/.venv/bin/python main.py --target 192.168.1.1 --ports 80 --scan-type syn
 
-# Windows — open PowerShell as Administrator
+# Windows: open PowerShell as Administrator
 python main.py --target 192.168.1.1 --ports 80 --scan-type syn
 ```
 
@@ -67,9 +67,9 @@ sudo $(pwd)/.venv/bin/python main.py --target 192.168.1.1 --ports 80 --os-detect
 
 **Possible causes:**
 
-1. **Firewall blocking** — The target has a firewall dropping all packets
-2. **Wrong target** — The IP address doesn't belong to any active host
-3. **Network unreachable** — Routing issue between your machine and the target
+1. **Firewall blocking**: The target has a firewall dropping all packets
+2. **Wrong target**: The IP address doesn't belong to any active host
+3. **Network unreachable**: Routing issue between your machine and the target
 
 **Solutions:**
 
@@ -81,9 +81,9 @@ sudo $(pwd)/.venv/bin/python main.py --target 192.168.1.1 --ports 80 --os-detect
 
 **Possible causes:**
 
-1. **Too many filtered ports** — Each filtered port waits for the full timeout
-2. **Low thread count** — Increase parallelism
-3. **Rate limiting active** — `--max-rate` is set
+1. **Too many filtered ports**: Each filtered port waits for the full timeout
+2. **Low thread count**: Increase parallelism
+3. **Rate limiting active**: `--max-rate` is set
 
 **Solutions:**
 
@@ -103,9 +103,9 @@ python cli.py  # → select "Fast (local network)"
 
 **Possible causes:**
 
-1. **No version detected** — The scanner couldn't extract a software version from the banner
-2. **Banner not grabbed** — `--banner` flag was not enabled
-3. **Service not in NVD** — The software may not have any CVEs with CVSS >= 7.0
+1. **No version detected**: The scanner couldn't extract a software version from the banner
+2. **Banner not grabbed**: `--banner` flag was not enabled
+3. **Service not in NVD**: The software may not have any CVEs with CVSS >= 7.0
 
 **Solution:** Enable both banner and version detection:
 
@@ -117,7 +117,7 @@ python main.py --target 192.168.1.1 --ports 22,80 --banner --version-detect --vu
 
 **Cause:** The NVD API is temporarily unavailable or rate limiting your requests.
 
-**Solution:** Wait a few minutes and try again. The scanner handles API errors gracefully — it logs warnings but continues scanning.
+**Solution:** Wait a few minutes and try again. The scanner handles API errors gracefully: it logs warnings but continues scanning.
 
 ---
 
@@ -137,8 +137,8 @@ python main.py --target 192.168.1.1 --ports 80 --output report.html
 
 **Possible causes:**
 
-1. **Browser issue** — Try opening in Chrome or Firefox
-2. **Old report** — Reports generated before the CSS tooltip update use the old `title` attribute method
+1. **Browser issue**: Try opening in Chrome or Firefox
+2. **Old report**: Reports generated before the CSS tooltip update use the old `title` attribute method
 
 **Solution:** Re-run the scan to generate a fresh report with CSS-based tooltips.
 
@@ -189,4 +189,4 @@ If your issue isn't covered here:
 
 1. Check the [Dependencies](Dependencies) page to ensure all packages are installed
 2. Run with `--log-level DEBUG` for detailed logging output
-3. Open an issue on [GitHub](https://github.com/Joedom971/Ports-Scanners/issues)
+3. Open an issue on [GitHub](https://github.com/Jhatchi/network-port-scanner/issues)
