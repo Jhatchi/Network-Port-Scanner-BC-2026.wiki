@@ -6,7 +6,7 @@
 
 ## 🎯 Overview
 
-The `cli.py` module provides a guided terminal interface that walks users through every scan parameter: target, ports, speed, options, and report format: then delegates execution to `main.py`. It auto-detects root privileges, enforces SYN mode constraints, and handles Windows Unicode compatibility.
+The `cli.py` module provides a guided terminal interface that walks users through every scan parameter (target, ports, speed, options, and report format) then delegates execution to `main.py`. It auto-detects root privileges, enforces SYN mode constraints, and handles Windows Unicode compatibility.
 
 **Launch:**
 

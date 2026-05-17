@@ -10,6 +10,8 @@ The Network Port Scanner is a full-featured TCP port scanning suite written in P
 
 The tool supports two scanning modes: a standard **TCP connect scan** that works without special privileges, and a raw-packet **SYN scan** (half-open scan) that requires `scapy` and root/administrator privileges for stealthier reconnaissance.
 
+Built as a **4-day team project** at [BeCode Brussels](https://becode.org) by **Johan-Emmanuel Hatchi**, **Mike**, and **Gaëtan**. See the [README team section](https://github.com/Jhatchi/network-port-scanner#team-and-contributions) for a detailed contribution breakdown.
+
 ### ✨ Key Features
 
 * **Dual Scan Modes:** TCP connect scan (default, no privileges required) and SYN scan (raw packets via scapy, requires sudo/admin). The scan mode is automatically selected based on available privileges, or can be explicitly chosen in the interactive CLI.
@@ -41,7 +43,7 @@ The tool supports two scanning modes: a standard **TCP connect scan** that works
 
 **Educational Purposes Only.** This tool was developed as a cybersecurity learning project at [BeCode](https://becode.org/) and is intended strictly for educational use, authorized security assessments, and controlled lab environments.
 
-**Unauthorized port scanning is illegal.** Under the **Belgian law of November 28, 2000** on computer crime (*Loi relative à la criminalité informatique*), unauthorized access to or interference with computer systems: including unauthorized network scanning: constitutes a criminal offense punishable by imprisonment and fines. Articles 550bis and 550ter of the Belgian Penal Code specifically address unauthorized access to computer systems and data interference.
+**Unauthorized port scanning is illegal.** Under the **Belgian law of November 28, 2000** on computer crime (*Loi relative à la criminalité informatique*), unauthorized access to or interference with computer systems (including unauthorized network scanning) constitutes a criminal offense punishable by imprisonment and fines. Articles 550bis and 550ter of the Belgian Penal Code specifically address unauthorized access to computer systems and data interference.
 
 Furthermore, the **NIS2 Directive** (Directive (EU) 2022/2555), transposed into Belgian law, establishes strengthened cybersecurity obligations for organizations across the European Union. Unauthorized scanning of systems covered by NIS2 may result in additional regulatory consequences.
 
