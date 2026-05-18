@@ -189,4 +189,4 @@ If your issue isn't covered here:
 
 1. Check the [Dependencies](Dependencies) page to ensure all packages are installed
 2. Run with `--log-level DEBUG` for detailed logging output
-3. Open an issue on [GitHub](https://github.com/Jhatchi/network-port-scanner/issues)
+3. Open an issue on [GitHub](https://github.com/Jhatchi/Network-Port-Scanner-BC-2026/issues)

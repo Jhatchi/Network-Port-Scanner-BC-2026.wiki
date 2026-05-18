@@ -10,7 +10,7 @@ The Network Port Scanner is a full-featured TCP port scanning suite written in P
 
 The tool supports two scanning modes: a standard **TCP connect scan** that works without special privileges, and a raw-packet **SYN scan** (half-open scan) that requires `scapy` and root/administrator privileges for stealthier reconnaissance.
 
-Built as a **4-day team project** at [BeCode Brussels](https://becode.org) by **Johan-Emmanuel Hatchi**, **Mike**, and **Gaëtan**. See the [README team section](https://github.com/Jhatchi/network-port-scanner#team-and-contributions) for a detailed contribution breakdown.
+Built as a **4-day team project** at [BeCode Brussels](https://becode.org) by **Johan-Emmanuel Hatchi**, **Mike**, and **Gaëtan**. See the [README team section](https://github.com/Jhatchi/Network-Port-Scanner-BC-2026#team-and-contributions) for a detailed contribution breakdown.
 
 ### ✨ Key Features
 

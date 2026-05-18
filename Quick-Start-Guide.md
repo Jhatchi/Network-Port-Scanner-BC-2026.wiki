@@ -9,8 +9,8 @@ Get the scanner installed and run your first scan in under five minutes.
 ### 1. Clone the Repository
 
 ```bash
-git clone https://github.com/Jhatchi/network-port-scanner.git
-cd network-port-scanner
+git clone https://github.com/Jhatchi/Network-Port-Scanner-BC-2026.git
+cd Network-Port-Scanner-BC-2026
 ```
 
 ### 2. Create a Virtual Environment
